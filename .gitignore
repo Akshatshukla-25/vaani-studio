@@ -1,0 +1,36 @@
+# Dependencies & builds
+node_modules/
+.pnpm-store/
+dist/
+build/
+.next/
+.turbo/
+*.tsbuildinfo
+coverage/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Python & ML environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store
+tmp/
+
+# Local runtime storage & Docker volumes
+storage/
+infra/data/
+services/inference/tmp/
+services/inference/artifacts/
+services/training/artifacts/runs/

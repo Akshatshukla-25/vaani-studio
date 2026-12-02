@@ -1,0 +1,31 @@
+{
+  "name": "vaani",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Vaani Studio — AI Speech Synthesis, Multi-Cast Voice Studio & Engine B Fine-Tuning Monorepo",
+  "packageManager": "pnpm@11.4.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel --if-present dev",
+    "dev:api": "pnpm --filter @vaani/api dev",
+    "dev:worker": "pnpm --filter @vaani/worker dev",
+    "dev:web": "pnpm --filter @vaani/web dev",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "db:generate": "pnpm --filter @vaani/database db:generate",
+    "db:migrate": "pnpm --filter @vaani/database db:migrate",
+    "db:migrate:deploy": "pnpm --filter @vaani/database db:migrate:deploy",
+    "db:seed": "pnpm --filter @vaani/database db:seed",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}
