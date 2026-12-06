@@ -1,0 +1,335 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum EngineType {
+  ENGINE_A
+  ENGINE_B
+}
+
+enum ModelStatus {
+  DRAFT
+  EVALUATING
+  APPROVED
+  DEPLOYED
+  ARCHIVED
+}
+
+enum GenerationStatus {
+  QUEUED
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum UsageLedgerKind {
+  RESERVE
+  SETTLE
+  REFUND
+  GRANT
+}
+
+enum ConsentStatus {
+  PENDING
+  VERIFIED
+  REVOKED
+}
+
+enum TrainingStatus {
+  QUEUED
+  RUNNING
+  EVALUATING
+  COMPLETED
+  FAILED
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum SubscriptionPlan {
+  FREE
+  CREATOR
+  ENTERPRISE
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PAST_DUE
+  CANCELLED
+  TRIALING
+}
+
+model User {
+  id        String    @id @default(cuid())
+  email     String    @unique
+  name      String?
+  imageUrl  String?
+  role      UserRole  @default(USER)
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  oauthAccounts       OAuthAccount[]
+  sessions            Session[]
+  projects            Project[]
+  generations         Generation[]
+  usageLedger         UsageLedger[]
+  trainingRunsCreated TrainingRun[]  @relation("TrainingRunCreator")
+  subscription        Subscription?
+  auditEvents         AuditEvent[]   @relation("AuditActor")
+
+  @@index([role])
+  @@index([deletedAt])
+}
+
+model OAuthAccount {
+  id                String    @id @default(cuid())
+  userId            String
+  provider          String
+  providerAccountId String
+  accessToken       String?
+  refreshToken      String?
+  expiresAt         DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  userAgent String?
+  ipAddress String?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Project {
+  id                    String   @id @default(cuid())
+  ownerId               String
+  name                  String
+  description           String?
+  scriptText            String   @default("")
+  defaultVoiceId        String?
+  defaultModelVersionId String?
+  castConfig            Json     @default("{}")
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  owner               User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  defaultVoice        Voice?        @relation("ProjectDefaultVoice", fields: [defaultVoiceId], references: [id], onDelete: SetNull)
+  defaultModelVersion ModelVersion? @relation("ProjectDefaultModel", fields: [defaultModelVersionId], references: [id], onDelete: SetNull)
+  casts               Cast[]
+  generations         Generation[]
+
+  @@index([ownerId])
+}
+
+model Cast {
+  id             String   @id @default(cuid())
+  projectId      String
+  name           String
+  narratorConfig Json     @default("{}")
+  characters     Json     @default("[]")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+}
+
+model Voice {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  name        String
+  displayName String
+  engine      EngineType @default(ENGINE_A)
+  language    String
+  gender      String
+  style       String
+  blendSpec   Json?
+  license     String     @default("Apache-2.0")
+  isFeatured  Boolean    @default(false)
+  isActive    Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  defaultForProjects Project[]    @relation("ProjectDefaultVoice")
+  generations        Generation[]
+
+  @@index([engine, language, isActive])
+}
+
+model ModelVersion {
+  id                 String      @id @default(cuid())
+  slug               String      @unique
+  engineType         EngineType
+  baseModel          String
+  version            String
+  displayName        String
+  description        String?
+  supportedLanguages String[]
+  status             ModelStatus @default(DRAFT)
+  storageKey         String?
+  checksumSha256     String?
+  metrics            Json        @default("{}")
+  trainingRunId      String?
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  trainingRun        TrainingRun? @relation(fields: [trainingRunId], references: [id], onDelete: SetNull)
+  defaultForProjects Project[]    @relation("ProjectDefaultModel")
+  generations        Generation[]
+
+  @@index([engineType, status])
+  @@index([trainingRunId])
+}
+
+model Generation {
+  id             String           @id @default(cuid())
+  userId         String
+  projectId      String?
+  voiceId        String
+  modelVersionId String
+  text           String
+  language       String           @default("en-us")
+  speed          Float            @default(1.0)
+  format         String           @default("mp3")
+  status         GenerationStatus @default(QUEUED)
+  storageKey     String?
+  contentType    String?
+  durationMs     Int?
+  waveformPeaks  Json?
+  errorMessage   String?
+  idempotencyKey String           @unique
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  completedAt    DateTime?
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project      Project?      @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  voice        Voice         @relation(fields: [voiceId], references: [id], onDelete: Restrict)
+  modelVersion ModelVersion  @relation(fields: [modelVersionId], references: [id], onDelete: Restrict)
+  usageLedger  UsageLedger[]
+
+  @@index([userId, createdAt])
+  @@index([projectId])
+  @@index([status])
+}
+
+model UsageLedger {
+  id             String          @id @default(cuid())
+  userId         String
+  generationId   String?
+  kind           UsageLedgerKind
+  characters     Int
+  computeMs      Int             @default(0)
+  costMicrocents Int             @default(0)
+  note           String?
+  createdAt      DateTime        @default(now())
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  generation Generation? @relation(fields: [generationId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([generationId])
+}
+
+model Dataset {
+  id               String        @id @default(cuid())
+  name             String
+  version          String
+  license          String
+  consentStatus    ConsentStatus @default(PENDING)
+  consentRecordKey String?
+  storageKey       String
+  clipCount        Int           @default(0)
+  totalDurationSec Float         @default(0)
+  languages        String[]
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  trainingRuns TrainingRun[]
+
+  @@unique([name, version])
+}
+
+model TrainingRun {
+  id               String         @id @default(cuid())
+  datasetId        String
+  baseModel        String
+  config           Json
+  seed             Int            @default(42)
+  status           TrainingStatus @default(QUEUED)
+  metrics          Json           @default("{}")
+  sampleAudioKeys  Json           @default("[]")
+  outputStorageKey String?
+  checksumSha256   String?
+  approvalStatus   ApprovalStatus @default(PENDING)
+  createdById      String
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  completedAt      DateTime?
+
+  dataset       Dataset        @relation(fields: [datasetId], references: [id], onDelete: Restrict)
+  createdBy     User           @relation("TrainingRunCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  modelVersions ModelVersion[]
+
+  @@index([datasetId])
+  @@index([status, approvalStatus])
+}
+
+model Subscription {
+  id                 String             @id @default(cuid())
+  userId             String             @unique
+  plan               SubscriptionPlan   @default(FREE)
+  status             SubscriptionStatus @default(ACTIVE)
+  monthlyCharQuota   Int                @default(50000)
+  externalCustomerId String?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AuditEvent {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  targetType String
+  targetId   String
+  metadata   Json     @default("{}")
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+
+  actor User? @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([actorId, createdAt])
+  @@index([targetType, targetId])
+}
