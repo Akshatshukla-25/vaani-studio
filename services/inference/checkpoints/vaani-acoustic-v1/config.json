@@ -1,0 +1,76 @@
+{
+  "acoustic_eq": {
+    "freq_hz": [
+      80.0,
+      125.0,
+      200.0,
+      315.0,
+      500.0,
+      800.0,
+      1250.0,
+      2000.0,
+      2800.0,
+      3500.0,
+      4500.0,
+      5600.0,
+      7000.0,
+      8500.0,
+      10000.0,
+      11500.0
+    ],
+    "gains_db": [
+      1.2,
+      1.5,
+      1.0,
+      0.4,
+      -0.3,
+      0.0,
+      0.5,
+      1.2,
+      1.8,
+      1.5,
+      0.8,
+      0.0,
+      -1.2,
+      0.6,
+      0.8,
+      0.4
+    ],
+    "output_gain_db": 0.4,
+    "pitch_shift_semitones": 0.0,
+    "speed_multiplier": 0.98,
+    "target_lufs": -16.0
+  },
+  "base_model": "kokoro-82m-v1.0",
+  "base_voice": "am_adam",
+  "blend_voices": [
+    {
+      "voiceId": "am_adam",
+      "weight": 0.7
+    },
+    {
+      "voiceId": "am_michael",
+      "weight": 0.3
+    }
+  ],
+  "checksum_sha256": "20293be21a0f7969f615a585d490119c7fb822df7c640d59f824178c1e8e3084",
+  "description": "Baseline Engine B fine-tuned editorial voice checkpoint on Kokoro-82M latent space with studio EQ shaping.",
+  "display_name": "Vaani Acoustic v1",
+  "format_version": "vaani-engine-b-v1",
+  "gender": "MALE",
+  "language": "en-us",
+  "model_slug": "vaani-acoustic-v1",
+  "sample_rate": 24000,
+  "status": "DEPLOYED",
+  "style_alpha": 1.0,
+  "supported_languages": [
+    "en-us",
+    "en-gb",
+    "hi"
+  ],
+  "version": "1.0.0",
+  "voice_slug": "vaani_editorial_v1",
+  "voice_style": "Warm Studio Documentary",
+  "weights_file": "weights.npz",
+  "weights_sha256": "20293be21a0f7969f615a585d490119c7fb822df7c640d59f824178c1e8e3084"
+}
