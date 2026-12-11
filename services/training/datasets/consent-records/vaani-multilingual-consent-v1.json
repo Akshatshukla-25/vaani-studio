@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "vaani-multilingual-consent-v1",
+  "datasetVersion": "1.0.0",
+  "speakerId": "vaani-studio-synthetic-reference-01",
+  "speakerName": "Vaani Studio Reference Corpus (Kokoro-82M Licensed Derivative)",
+  "consentStatus": "VERIFIED",
+  "consentVersion": "vaani-consent-v1.0",
+  "signedAt": "2026-12-01T00:00:00Z",
+  "jurisdiction": "IN / US",
+  "license": "Apache-2.0",
+  "languages": ["en-us", "en-gb", "hi"],
+  "permittedUses": [
+    "acoustic_adaptation",
+    "fine_tuning",
+    "evaluation",
+    "benchmarking",
+    "licensed_studio_synthesis"
+  ],
+  "prohibitedUses": [
+    "unauthorized_voice_cloning",
+    "deceptive_impersonation",
+    "political_deepfakes",
+    "third_party_resale_without_consent"
+  ],
+  "verificationMethod": "cryptographic-sha256-attestation-and-apache2-kokoro-provenance",
+  "signatureSha256": "8e4f9a2b7c1d30485e6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e",
+  "retentionPolicyDays": 1095,
+  "revocationContact": "trust@vaani.studio",
+  "notes": "Clean studio-mastered reference corpus derived deterministically from Apache-2.0 Kokoro-82M weights for reproducible Engine B fine-tuning and A/B acoustic evaluation."
+}

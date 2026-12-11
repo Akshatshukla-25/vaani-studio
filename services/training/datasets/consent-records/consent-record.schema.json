@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vaani.studio/schemas/consent-record.schema.json",
+  "title": "Vaani Voice Dataset Consent Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "datasetId",
+    "datasetVersion",
+    "speakerId",
+    "speakerName",
+    "consentStatus",
+    "consentVersion",
+    "signedAt",
+    "jurisdiction",
+    "license",
+    "languages",
+    "permittedUses",
+    "prohibitedUses",
+    "verificationMethod",
+    "signatureSha256",
+    "retentionPolicyDays",
+    "revocationContact"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "datasetId": {
+      "type": "string",
+      "minLength": 3,
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "datasetVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "speakerId": {
+      "type": "string",
+      "minLength": 2
+    },
+    "speakerName": {
+      "type": "string",
+      "minLength": 2
+    },
+    "consentStatus": {
+      "type": "string",
+      "enum": ["VERIFIED", "PENDING", "REVOKED"]
+    },
+    "consentVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "minLength": 2
+    },
+    "license": {
+      "type": "string",
+      "minLength": 2
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 2
+      }
+    },
+    "permittedUses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "acoustic_adaptation",
+          "fine_tuning",
+          "evaluation",
+          "benchmarking",
+          "non_commercial_research",
+          "licensed_studio_synthesis"
+        ]
+      }
+    },
+    "prohibitedUses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "verificationMethod": {
+      "type": "string",
+      "minLength": 3
+    },
+    "signatureSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "retentionPolicyDays": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "revocationContact": {
+      "type": "string",
+      "format": "email"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

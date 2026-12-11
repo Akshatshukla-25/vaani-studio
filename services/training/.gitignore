@@ -1,0 +1,16 @@
+# Virtualenvs & Python caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Ephemeral run outputs (keep shipped baselines & datasets)
+artifacts/runs/
+artifacts/tmp/
+artifacts/models/
+!artifacts/baselines/
+!datasets/vaani-multilingual-consent-v1/

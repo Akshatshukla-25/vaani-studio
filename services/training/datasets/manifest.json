@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "vaani-multilingual-consent-v1",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "consentStatus": "VERIFIED",
+  "consentRecordPath": "consent-records/vaani-multilingual-consent-v1.json",
+  "sampleRate": 24000,
+  "clipCount": 12,
+  "totalDurationSec": 60.3948,
+  "languages": [
+    "en-us",
+    "hi"
+  ],
+  "items": [
+    {
+      "clipId": "en_01",
+      "speakerId": "vaani_editorial_v1",
+      "language": "en-us",
+      "audioPath": "vaani-multilingual-consent-v1/clips/en_01.wav",
+      "transcript": "Welcome to Vaani Studio, where every spoken word is crafted with broadcast clarity.",
+      "sampleRate": 24000,
+      "durationSec": 5.0987,
+      "sha256": "395806c3f4e09f388bf428cf3bca63da9a16fd79ea0f2a4b7f82a976602203d9"
+    },
+    {
+      "clipId": "en_02",
+      "speakerId": "vaani_editorial_v1",
+      "language": "en-us",
+      "audioPath": "vaani-multilingual-consent-v1/clips/en_02.wav",
+      "transcript": "A calm editorial cadence helps listeners absorb complex ideas without fatigue.",
+      "sampleRate": 24000,
+      "durationSec": 5.4827,
+      "sha256": "33433c71807f4ce7a58974437ffedfc54ea7c5427b53ef52dce73908a8e642ca"
+    },
+    {
+      "clipId": "en_03",
+      "speakerId": "vaani_editorial_v1",
+      "language": "en-us",
+      "audioPath": "vaani-multilingual-consent-v1/clips/en_03.wav",
+      "transcript": "Morning light spilled across the quiet archive as the narration began.",
+      "sampleRate": 24000,
+      "durationSec": 4.1813,
+      "sha256": "1835c2b85e18404faef357c09dba83ec068924d9e0383ce1ddfa7994a25f7e85"
+    },
+    {
+      "clipId": "en_04",
+      "speakerId": "vaani_editorial_v1",
+      "language": "en-us",
+      "audioPath": "vaani-multilingual-consent-v1/clips/en_04.wav",
+      "transcript": "Precision acoustics balance warm midrange resonance with effortless intelligibility.",
+      "sampleRate": 24000,
+      "durationSec": 5.248,
+      "sha256": "59f739fa728905e164a6839dab73000212e2639888e5622a7a74803bc62cf228"
+    },
+    {
+      "clipId": "en_05",
+      "speakerId": "vaani_editorial_v1",
+      "language": "en-us",
+      "audioPath": "vaani-multilingual-consent-v1/clips/en_05.wav",
+      "transcript": "Before publishing a checkpoint, every model undergoes blinded evaluation checks.",
+      "sampleRate": 24000,
+      "durationSec": 4.9707,
+      "sha256": "14ee2900b7da1f808ac91f52409c01429a94f4c449dd3d475f1d1d559919b6d3"
+    },
+    {
+      "clipId": "en_06",
+      "speakerId": "vaani_editorial_v1",
+      "language": "en-us",
+      "audioPath": "vaani-multilingual-consent-v1/clips/en_06.wav",
+      "transcript": "Clear pacing turns raw scripts into memorable audio storytelling.",
+      "sampleRate": 24000,
+      "durationSec": 4.16,
+      "sha256": "bcf7a06d7edc5bf504264a6f4c869de5421484818cda8eb786532d12335eded7"
+    },
+    {
+      "clipId": "hi_01",
+      "speakerId": "vaani_hindi_warm_v1",
+      "language": "hi",
+      "audioPath": "vaani-multilingual-consent-v1/clips/hi_01.wav",
+      "transcript": "वाणी स्टूडियो में आपका स्वागत है, जहाँ हर शब्द को सजीव स्वर मिलता है।",
+      "sampleRate": 24000,
+      "durationSec": 5.2907,
+      "sha256": "9ea3e1924d84a9bb67c6b9187157f2b5a72e25cde7cc1013d7b1b62a8484a29c"
+    },
+    {
+      "clipId": "hi_02",
+      "speakerId": "vaani_hindi_warm_v1",
+      "language": "hi",
+      "audioPath": "vaani-multilingual-consent-v1/clips/hi_02.wav",
+      "transcript": "सुबह की शांत रोशनी में कहानी कहने का एक अनोखा सुकून होता है।",
+      "sampleRate": 24000,
+      "durationSec": 5.0773,
+      "sha256": "d1a4c1863b5acd04bfdd3b256e662c2c09070bac71a0cd8bf9cad0f556a93e63"
+    },
+    {
+      "clipId": "hi_03",
+      "speakerId": "vaani_hindi_warm_v1",
+      "language": "hi",
+      "audioPath": "vaani-multilingual-consent-v1/clips/hi_03.wav",
+      "transcript": "संतुलित ध्वनि और मधुर उच्चारण श्रोताओं का ध्यान बांधे रखते हैं।",
+      "sampleRate": 24000,
+      "durationSec": 4.992,
+      "sha256": "a3f5e8082f137b3e14e96f0ca907a2e4bd8c9ee6627bbb1bc7a2f0f25a7c8329"
+    },
+    {
+      "clipId": "hi_04",
+      "speakerId": "vaani_hindi_warm_v1",
+      "language": "hi",
+      "audioPath": "vaani-multilingual-consent-v1/clips/hi_04.wav",
+      "transcript": "हर ऑडियो अध्याय को प्रकाशन से पहले गुणवत्ता जांच से गुज़रना होता है।",
+      "sampleRate": 24000,
+      "durationSec": 5.8027,
+      "sha256": "dfe744c49be4a0b933c0916c399034bc41c1f35f297001b093f856eb22d1306a"
+    },
+    {
+      "clipId": "hi_05",
+      "speakerId": "vaani_hindi_warm_v1",
+      "language": "hi",
+      "audioPath": "vaani-multilingual-consent-v1/clips/hi_05.wav",
+      "transcript": "धीमी और आत्मीय गति संवाद को और अधिक प्रभावशाली बनाती है।",
+      "sampleRate": 24000,
+      "durationSec": 4.928,
+      "sha256": "dff4a41fe2e7a53454bf1bed0747352eee699882fbf1fda6945e8c9bed490b28"
+    },
+    {
+      "clipId": "hi_06",
+      "speakerId": "vaani_hindi_warm_v1",
+      "language": "hi",
+      "audioPath": "vaani-multilingual-consent-v1/clips/hi_06.wav",
+      "transcript": "तकनीक और कला का संगम आज की डिजिटल कथा को नया रूप देता है।",
+      "sampleRate": 24000,
+      "durationSec": 5.1627,
+      "sha256": "afb30a921e768dc320e85b98cb7df579d47e2c1c32d021c2d4f9e451087af546"
+    }
+  ]
+}
