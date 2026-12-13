@@ -1,0 +1,117 @@
+{
+  "acoustic_eq": {
+    "freq_hz": [
+      80.0,
+      125.0,
+      200.0,
+      315.0,
+      500.0,
+      800.0,
+      1250.0,
+      2000.0,
+      2800.0,
+      3500.0,
+      4500.0,
+      5600.0,
+      7000.0,
+      8500.0,
+      10000.0,
+      11500.0
+    ],
+    "gains_db": [
+      1.7627,
+      2.2202,
+      2.0038,
+      0.9937,
+      -0.0481,
+      -0.8869,
+      -0.8303,
+      -0.0663,
+      0.571,
+      0.7531,
+      0.7243,
+      0.4317,
+      0.1476,
+      -0.0489,
+      -0.3411,
+      -0.6583
+    ],
+    "highShelfDb": -0.0938,
+    "lowShelfDb": 1.7451,
+    "output_gain_db": 0.2932,
+    "pitch_shift_semitones": 0.0,
+    "presenceDb": 0.2304,
+    "speed_multiplier": 0.954,
+    "targetLufs": -18.0,
+    "target_lufs": -18.0,
+    "warmthTilt": 0.1532
+  },
+  "acoustic_eq_profile": {
+    "highShelfDb": -0.0938,
+    "lowShelfDb": 1.7451,
+    "presenceDb": 0.2304,
+    "targetLufs": -18.0,
+    "warmthTilt": 0.1532
+  },
+  "base_model": "kokoro-82m-v1.0",
+  "base_voice": "am_adam",
+  "blend_voices": [
+    {
+      "voiceId": "am_adam",
+      "weight": 0.8071
+    },
+    {
+      "voiceId": "am_echo",
+      "weight": 0.0306
+    },
+    {
+      "voiceId": "am_eric",
+      "weight": 0.0589
+    },
+    {
+      "voiceId": "am_fenrir",
+      "weight": 0.0386
+    },
+    {
+      "voiceId": "am_liam",
+      "weight": 0.0648
+    }
+  ],
+  "created_at": "2026-12-25T16:16:18.591906+00:00",
+  "dataset_name": "vaani-multilingual-consent-v1",
+  "dataset_version": "1.0.0",
+  "description": "Engine B fine-tuned editorial English voice adaptation over Kokoro-82M speaker-style space and 16-band studio acoustic EQ.",
+  "display_name": "Vaani Acoustic v1 (Editorial English)",
+  "format_version": "vaani-engine-b-v1",
+  "language": "en-us",
+  "model_slug": "vaani-acoustic-v1",
+  "run_id": "baseline",
+  "sample_rate": 24000,
+  "seed": 42,
+  "split_counts": {
+    "test": 1,
+    "total": 6,
+    "train": 4,
+    "val": 1
+  },
+  "style_shape": [
+    510,
+    1,
+    256
+  ],
+  "supported_languages": [
+    "en-us",
+    "en-gb"
+  ],
+  "training_summary": {
+    "bestEpoch": 45,
+    "bestValLoss": 0.373741,
+    "epochsCompleted": 45,
+    "finalTrainLoss": 0.387651,
+    "finalValLoss": 0.373741
+  },
+  "version": "1.0.0",
+  "voice_slug": "vaani_editorial_v1",
+  "weights_file": "weights.npz",
+  "weights_sha256": "0a581da8d3d2aeb8341f0d5f949f67c04cdbe5ccef81048012efb370c1f73e0b"
+}

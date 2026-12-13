@@ -1,0 +1,41 @@
+{
+  "modelSlug": "vaani-hindi-warm-v1",
+  "voiceSlug": "vaani_hindi_warm_v1",
+  "version": "1.0.0",
+  "displayName": "Vaani Hindi Warm v1",
+  "description": "Engine B fine-tuned warm Hindi narrator adaptation over Kokoro-82M speaker-style space and resonant studio EQ.",
+  "baseModel": "kokoro-82m-v1.0",
+  "baseVoice": "hf_alpha",
+  "language": "hi",
+  "supportedLanguages": ["hi"],
+  "datasetName": "vaani-multilingual-consent-v1",
+  "datasetVersion": "1.0.0",
+  "targetSpeakerFilter": "vaani_hindi_warm_v1",
+  "training": {
+    "epochs": 45,
+    "styleLr": 0.035,
+    "eqLr": 0.09,
+    "prosodyLr": 0.02,
+    "styleRegWeight": 0.015,
+    "eqSmoothnessWeight": 0.025,
+    "defaultSeed": 42,
+    "targetLufs": -18.0,
+    "trainRatio": 0.66,
+    "valRatio": 0.17,
+    "testRatio": 0.17
+  },
+  "evaluation": {
+    "prompts": [
+      {
+        "promptId": "eval_hi_01",
+        "language": "hi",
+        "text": "संतुलित और आत्मीय स्वर हर कथा को गहराई प्रदान करता है।"
+      },
+      {
+        "promptId": "eval_hi_02",
+        "language": "hi",
+        "text": "सत्यापन प्रक्रिया के बाद ही नया मॉडल उपयोग के लिए स्वीकृत होता है।"
+      }
+    ]
+  }
+}

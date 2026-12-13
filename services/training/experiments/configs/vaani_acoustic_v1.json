@@ -1,0 +1,46 @@
+{
+  "modelSlug": "vaani-acoustic-v1",
+  "voiceSlug": "vaani_editorial_v1",
+  "version": "1.0.0",
+  "displayName": "Vaani Acoustic v1 (Editorial English)",
+  "description": "Engine B fine-tuned editorial English voice adaptation over Kokoro-82M speaker-style space and 16-band studio acoustic EQ.",
+  "baseModel": "kokoro-82m-v1.0",
+  "baseVoice": "am_adam",
+  "language": "en-us",
+  "supportedLanguages": ["en-us", "en-gb"],
+  "datasetName": "vaani-multilingual-consent-v1",
+  "datasetVersion": "1.0.0",
+  "targetSpeakerFilter": "vaani_editorial_v1",
+  "training": {
+    "epochs": 45,
+    "styleLr": 0.035,
+    "eqLr": 0.09,
+    "prosodyLr": 0.02,
+    "styleRegWeight": 0.015,
+    "eqSmoothnessWeight": 0.025,
+    "defaultSeed": 42,
+    "targetLufs": -18.0,
+    "trainRatio": 0.66,
+    "valRatio": 0.17,
+    "testRatio": 0.17
+  },
+  "evaluation": {
+    "prompts": [
+      {
+        "promptId": "eval_en_01",
+        "language": "en-us",
+        "text": "Precision storytelling balances natural cadence with warm vocal depth."
+      },
+      {
+        "promptId": "eval_en_02",
+        "language": "en-us",
+        "text": "Every exported checkpoint passes objective acoustic verification before deployment."
+      },
+      {
+        "promptId": "eval_en_gb_01",
+        "language": "en-gb",
+        "text": "Quiet studios reveal subtle phrasing details across every sentence."
+      }
+    ]
+  }
+}

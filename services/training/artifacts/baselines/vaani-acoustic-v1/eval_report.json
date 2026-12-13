@@ -1,0 +1,107 @@
+{
+  "runId": "baseline",
+  "targetSlug": "vaani-acoustic-v1",
+  "heldoutClipCount": 2,
+  "promptCount": 3,
+  "engineA": {
+    "spectralDistance": 2.8364,
+    "mcdProxy": 8.2173,
+    "loudnessLufs": -18.346,
+    "rmsDb": -18.199,
+    "snrDb": 35.126,
+    "rtfLatency": 0.5838
+  },
+  "engineB": {
+    "spectralDistance": 1.1449,
+    "mcdProxy": 5.9986,
+    "loudnessLufs": -17.721,
+    "rmsDb": -17.413,
+    "snrDb": 34.344,
+    "rtfLatency": 0.6337
+  },
+  "mcdImprovementPct": 27.0,
+  "spectralImprovementPct": 59.64,
+  "samplePairs": [
+    {
+      "promptId": "eval_en_01",
+      "language": "en-us",
+      "text": "Precision storytelling balances natural cadence with warm vocal depth.",
+      "engineAPath": "/Users/akshatshukla/Work/Vaani/services/training/artifacts/baselines/vaani-acoustic-v1/samples/eval_en_01_engine_a.wav",
+      "engineBPath": "/Users/akshatshukla/Work/Vaani/services/training/artifacts/baselines/vaani-acoustic-v1/samples/eval_en_01_engine_b.wav",
+      "engineAMetrics": {
+        "durationSec": 4.3307,
+        "loudnessLufs": -18.361,
+        "rmsDb": -18.345,
+        "snrDb": 47.651,
+        "rtfLatency": 0.6074,
+        "centroidSpectralDistance": 2.8562
+      },
+      "engineBMetrics": {
+        "durationSec": 4.4587,
+        "loudnessLufs": -15.45,
+        "rmsDb": -15.243,
+        "snrDb": 43.333,
+        "rtfLatency": 0.61,
+        "centroidSpectralDistance": 3.4216
+      }
+    },
+    {
+      "promptId": "eval_en_02",
+      "language": "en-us",
+      "text": "Every exported checkpoint passes objective acoustic verification before deployment.",
+      "engineAPath": "/Users/akshatshukla/Work/Vaani/services/training/artifacts/baselines/vaani-acoustic-v1/samples/eval_en_02_engine_a.wav",
+      "engineBPath": "/Users/akshatshukla/Work/Vaani/services/training/artifacts/baselines/vaani-acoustic-v1/samples/eval_en_02_engine_b.wav",
+      "engineAMetrics": {
+        "durationSec": 5.0987,
+        "loudnessLufs": -18.192,
+        "rmsDb": -18.159,
+        "snrDb": 49.466,
+        "rtfLatency": 0.6088,
+        "centroidSpectralDistance": 2.9798
+      },
+      "engineBMetrics": {
+        "durationSec": 5.184,
+        "loudnessLufs": -15.361,
+        "rmsDb": -15.185,
+        "snrDb": 46.856,
+        "rtfLatency": 0.6375,
+        "centroidSpectralDistance": 3.6411
+      }
+    },
+    {
+      "promptId": "eval_en_gb_01",
+      "language": "en-gb",
+      "text": "Quiet studios reveal subtle phrasing details across every sentence.",
+      "engineAPath": "/Users/akshatshukla/Work/Vaani/services/training/artifacts/baselines/vaani-acoustic-v1/samples/eval_en_gb_01_engine_a.wav",
+      "engineBPath": "/Users/akshatshukla/Work/Vaani/services/training/artifacts/baselines/vaani-acoustic-v1/samples/eval_en_gb_01_engine_b.wav",
+      "engineAMetrics": {
+        "durationSec": 4.1173,
+        "loudnessLufs": -18.47,
+        "rmsDb": -18.297,
+        "snrDb": 27.439,
+        "rtfLatency": 0.864,
+        "centroidSpectralDistance": 2.1749
+      },
+      "engineBMetrics": {
+        "durationSec": 4.0747,
+        "loudnessLufs": -15.72,
+        "rmsDb": -15.424,
+        "snrDb": 25.786,
+        "rtfLatency": 0.5804,
+        "centroidSpectralDistance": 2.2392
+      }
+    }
+  ],
+  "samplesDir": "/Users/akshatshukla/Work/Vaani/services/training/artifacts/baselines/vaani-acoustic-v1/samples",
+  "modelSlug": "vaani-acoustic-v1",
+  "voiceSlug": "vaani_editorial_v1",
+  "version": "1.0.0",
+  "baseModel": "kokoro-82m-v1.0",
+  "baseVoice": "am_adam",
+  "datasetName": "vaani-multilingual-consent-v1",
+  "datasetVersion": "1.0.0",
+  "seed": 42,
+  "bundleSha256": "79787d467a29c68ac4b96b91a787d1eac3989997c87052ef3c5646d8166bcb1f",
+  "weightsSha256": "0a581da8d3d2aeb8341f0d5f949f67c04cdbe5ccef81048012efb370c1f73e0b",
+  "exportedAt": "2026-12-25T16:16:46.218213+00:00"
+}

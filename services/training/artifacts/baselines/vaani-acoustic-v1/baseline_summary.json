@@ -1,0 +1,32 @@
+{
+  "modelSlug": "vaani-acoustic-v1",
+  "voiceSlug": "vaani_editorial_v1",
+  "version": "1.0.0",
+  "baselineDir": "/Users/akshatshukla/Work/Vaani/services/training/artifacts/baselines/vaani-acoustic-v1",
+  "checksumSha256": "79787d467a29c68ac4b96b91a787d1eac3989997c87052ef3c5646d8166bcb1f",
+  "weightsSha256": "0a581da8d3d2aeb8341f0d5f949f67c04cdbe5ccef81048012efb370c1f73e0b",
+  "metrics": {
+    "epochsCompleted": 45,
+    "finalTrainLoss": 0.387651,
+    "finalValLoss": 0.373741,
+    "engineA": {
+      "spectralDistance": 2.8364,
+      "mcdProxy": 8.2173,
+      "loudnessLufs": -18.346,
+      "rmsDb": -18.199,
+      "snrDb": 35.126,
+      "rtfLatency": 0.5838
+    },
+    "engineB": {
+      "spectralDistance": 1.1449,
+      "mcdProxy": 5.9986,
+      "loudnessLufs": -17.721,
+      "rmsDb": -17.413,
+      "snrDb": 34.344,
+      "rtfLatency": 0.6337
+    },
+    "mcdImprovementPct": 27.0,
+    "spectralImprovementPct": 59.64
+  },
+  "uploaded": false
+}
