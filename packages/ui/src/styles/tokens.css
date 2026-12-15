@@ -1,0 +1,157 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* Vaani Studio — Bauhaus Archival Laboratory Palette (Light) */
+  --vaani-paper: #F4EBD9;
+  --vaani-surface: #FAF5EB;
+  --vaani-surface-muted: #EAE0CC;
+
+  --vaani-ink: #191919;
+  --vaani-ink-muted: #524E46;
+  --vaani-ink-hover: #2C2A26;
+
+  --vaani-red: #D13C32;
+  --vaani-red-hover: #B83128;
+  --vaani-red-tint: rgba(209, 60, 50, 0.10);
+  --vaani-red-text: #8E2119;
+  --vaani-red-border: #D13C32;
+
+  --vaani-yellow: #E5B82D;
+  --vaani-yellow-hover: #D1A41B;
+  --vaani-yellow-tint: rgba(229, 184, 45, 0.22);
+  --vaani-yellow-text: #191919;
+
+  --vaani-blue: #3158A6;
+  --vaani-blue-hover: #27488B;
+  --vaani-blue-tint: rgba(49, 88, 166, 0.10);
+  --vaani-blue-text: #1F3F80;
+  --vaani-blue-border: #3158A6;
+
+  --vaani-green: #266A4A;
+  --vaani-green-hover: #1E573C;
+  --vaani-green-tint: rgba(38, 106, 74, 0.11);
+  --vaani-green-text: #1B4E36;
+  --vaani-green-border: #266A4A;
+
+  --vaani-error-text: #9A231B;
+  --vaani-focus-ring: #3158A6;
+  --vaani-chart-val: #3158A6;
+
+  /* Accessible Contrast Foreground Pairings (>= 4.5:1) */
+  --vaani-on-red: #FFFFFF;
+  --vaani-on-blue: #FFFFFF;
+  --vaani-on-green: #FFFFFF;
+  --vaani-on-yellow: #191919;
+  --vaani-on-ink: #FAF5EB;
+
+  /* Structural Borders & Hairline Rules */
+  --vaani-border: #191919;
+  --vaani-rule: rgba(25, 25, 25, 0.16);
+  --vaani-rule-strong: rgba(25, 25, 25, 0.34);
+  --vaani-scrim: rgba(25, 25, 25, 0.44);
+
+  /* Surface Details */
+  --vaani-table-th-bg: rgba(234, 224, 204, 0.35);
+  --vaani-toast-info-bg: var(--vaani-surface);
+  --vaani-toast-error-bg: #FDF3F2;
+  --vaani-toast-success-bg: #F2F8F5;
+  --vaani-toast-warning-bg: #FCF7E8;
+
+  /* Typography */
+  --vaani-font-display: "Space Grotesk", "Syne", system-ui, -apple-system, sans-serif;
+  --vaani-font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --vaani-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --vaani-text-xs: 0.75rem;
+  --vaani-text-sm: 0.875rem;
+  --vaani-text-base: 1rem;
+  --vaani-text-lg: 1.125rem;
+  --vaani-text-xl: 1.375rem;
+  --vaani-text-2xl: 1.75rem;
+  --vaani-text-3xl: 2.25rem;
+  --vaani-text-4xl: 3rem;
+
+  --vaani-tracking-tight: -0.025em;
+  --vaani-tracking-label: 0.08em;
+  --vaani-measure: 68ch;
+
+  /* Geometry & Spacing */
+  --vaani-radius-none: 0px;
+  --vaani-radius-xs: 2px;
+  --vaani-radius-sm: 4px;
+  --vaani-radius-round: 9999px;
+
+  --vaani-grid-gap: 1rem;
+  --vaani-space-1: 0.25rem;
+  --vaani-space-2: 0.5rem;
+  --vaani-space-3: 0.75rem;
+  --vaani-space-4: 1rem;
+  --vaani-space-5: 1.25rem;
+  --vaani-space-6: 1.5rem;
+  --vaani-space-8: 2rem;
+  --vaani-space-10: 2.5rem;
+  --vaani-space-12: 3rem;
+
+  /* Tactile Motion Curves & Budgets */
+  --vaani-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --vaani-ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+  --vaani-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --vaani-duration-press: 140ms;
+  --vaani-duration-ui: 180ms;
+  --vaani-duration-overlay: 240ms;
+  --vaani-duration-drawer: 280ms;
+
+  /* Z-index layers */
+  --vaani-z-transport: 40;
+  --vaani-z-overlay: 60;
+  --vaani-z-toast: 80;
+}
+
+/* Warm Charcoal Dark Theme */
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --vaani-paper: #181714;
+  --vaani-surface: #22201c;
+  --vaani-surface-muted: #2d2a24;
+
+  --vaani-ink: #F4EBD9;
+  --vaani-ink-muted: #bdb5a5;
+  --vaani-ink-hover: #E5D9C2;
+
+  --vaani-red-tint: rgba(209, 60, 50, 0.22);
+  --vaani-red-text: #F48F87;
+  --vaani-red-border: #F48F87;
+
+  --vaani-yellow-tint: rgba(229, 184, 45, 0.20);
+  --vaani-yellow-text: #F4D058;
+
+  --vaani-blue-tint: rgba(49, 88, 166, 0.26);
+  --vaani-blue-text: #8CB4FF;
+  --vaani-blue-border: #6D94E8;
+
+  --vaani-green-tint: rgba(38, 106, 74, 0.26);
+  --vaani-green-text: #6FCF9E;
+  --vaani-green-border: #56B484;
+
+  --vaani-error-text: #F48F87;
+  --vaani-focus-ring: #8CB4FF;
+  --vaani-chart-val: #6D94E8;
+
+  --vaani-on-yellow: #191919;
+  --vaani-on-ink: #181714;
+
+  --vaani-border: #F4EBD9;
+  --vaani-rule: rgba(244, 235, 217, 0.16);
+  --vaani-rule-strong: rgba(244, 235, 217, 0.34);
+  --vaani-scrim: rgba(10, 9, 8, 0.72);
+
+  --vaani-table-th-bg: rgba(45, 42, 36, 0.72);
+  --vaani-toast-info-bg: #1D2433;
+  --vaani-toast-error-bg: #2E1D1B;
+  --vaani-toast-success-bg: #1B2922;
+  --vaani-toast-warning-bg: #2C2618;
+}
