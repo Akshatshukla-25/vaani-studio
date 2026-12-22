@@ -1,0 +1,1250 @@
+/* ============================================================================
+   Vaani Studio Web App — Swiss Architectural Layout & Bauhaus Instrument Styles
+   Built on @vaani/ui tokens + Vaani Studio flagship warm archival & charcoal
+   palettes, unified --g gutter, Lenis smooth scroll, and Framer Motion physics.
+   ============================================================================ */
+
+:root {
+  --g: max(4vw, calc((100% - 1240px) / 2));
+  --vaani-sand: var(--vaani-surface-muted);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--vaani-paper);
+  color: var(--vaani-ink);
+  font-family: var(--vaani-font-sans);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.vaani-gutter {
+  padding-left: var(--g);
+  padding-right: var(--g);
+}
+
+/* ---------- Landing Header & Scroll Progress ---------- */
+
+.vaani-nav-header {
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  background-color: var(--vaani-paper);
+  border-bottom: 1.5px solid var(--vaani-ink);
+}
+
+@supports (background-color: color-mix(in srgb, red 50%, transparent)) {
+  .vaani-nav-header {
+    background-color: color-mix(in srgb, var(--vaani-paper) 92%, transparent);
+    backdrop-filter: blur(10px);
+  }
+}
+
+.vaani-scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background-color: var(--vaani-red);
+  transform-origin: 0% 50%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.vaani-nav-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 4.25rem;
+}
+
+.vaani-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--vaani-ink);
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.vaani-brand-lockup__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.vaani-brand-lockup__title {
+  font-family: var(--vaani-font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.vaani-brand-lockup__sub {
+  font-family: var(--vaani-font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  color: var(--vaani-ink-muted);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.vaani-nav-links {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+@media (min-width: 960px) {
+  .vaani-nav-links {
+    display: flex;
+  }
+}
+
+.vaani-nav-link {
+  position: relative;
+  font-family: var(--vaani-font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--vaani-ink-muted);
+  padding-block: 0.375rem;
+  transition: color var(--vaani-duration-ui) ease;
+}
+
+.vaani-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--vaani-red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--vaani-duration-ui) var(--vaani-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vaani-nav-link:hover {
+    color: var(--vaani-ink);
+  }
+  .vaani-nav-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.vaani-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.vaani-nav-desktop-only {
+  display: inline-flex;
+}
+
+.vaani-theme-toggle {
+  gap: 0.3125rem;
+}
+
+.vaani-mobile-menu-toggle {
+  display: inline-flex;
+}
+
+@media (min-width: 960px) {
+  .vaani-mobile-menu-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .vaani-nav-header__inner {
+    gap: 0.5rem;
+  }
+  .vaani-brand-lockup {
+    gap: 0.5rem;
+  }
+  .vaani-brand-lockup__sub {
+    display: none;
+  }
+  .vaani-nav-actions {
+    gap: 0.3125rem;
+  }
+  .vaani-nav-actions .vaani-btn--sm {
+    padding-inline: 0.5rem;
+    font-size: 0.6875rem;
+  }
+  .vaani-theme-toggle__label {
+    display: none;
+  }
+  .vaani-nav-desktop-only {
+    display: none;
+  }
+}
+
+.vaani-mobile-nav-drawer {
+  border-top: 1px solid var(--vaani-rule-strong);
+  background-color: var(--vaani-surface);
+  padding: 0.875rem var(--g) 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* ---------- Shared Section Typography & Tags ---------- */
+
+.vaani-tag {
+  display: inline-block;
+  font-family: var(--vaani-font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background-color: var(--vaani-yellow);
+  color: #191919;
+  border: 1.5px solid #191919;
+  padding: 0.25rem 0.625rem;
+  margin-bottom: 1.125rem;
+}
+
+.vaani-section-intro {
+  max-width: 64ch;
+}
+
+.vaani-section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.vaani-display-h2 {
+  margin: 0;
+  font-family: var(--vaani-font-display);
+  font-size: clamp(2rem, 4.6vw, 3.25rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--vaani-ink);
+}
+
+.vaani-lead {
+  margin: 0.875rem 0 0;
+  max-width: 56ch;
+  font-size: 1.0625rem;
+  line-height: 1.58;
+  color: var(--vaani-ink-muted);
+}
+
+/* ---------- Landing Hero & Flagship Grid ---------- */
+
+.vaani-hero-band {
+  border-bottom: 1.5px solid var(--vaani-ink);
+  background-color: var(--vaani-paper);
+  padding-block: clamp(2.5rem, 5vw, 4.75rem);
+  scroll-margin-top: 4.5rem;
+}
+
+.vaani-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+@media (min-width: 1060px) {
+  .vaani-hero-grid {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    gap: 3.5rem;
+  }
+}
+
+.vaani-hero-index-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--vaani-rule-strong);
+  margin-bottom: 1.375rem;
+}
+
+.vaani-hero-headline {
+  margin: 0;
+  font-family: var(--vaani-font-display);
+  font-size: clamp(2.75rem, 7.2vw, 6rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--vaani-ink);
+  text-wrap: balance;
+}
+
+.vaani-hero-subheadline {
+  margin: 1rem 0 0;
+  font-family: var(--vaani-font-display);
+  font-size: clamp(1.2rem, 2vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--vaani-ink-muted);
+  max-width: 30ch;
+}
+
+.vaani-hero-body {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--vaani-ink-muted);
+  max-width: 56ch;
+}
+
+.vaani-hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Signature Bauhaus 3-Shape Acoustic Artwork (#art) */
+
+.vaani-hero-art {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin-top: 2rem;
+  border: 1.5px solid var(--vaani-ink);
+}
+
+.vaani-hero-art__ring {
+  transform-origin: 220px 100px;
+  animation: vaani-art-in 0.9s var(--vaani-ease-out) backwards;
+}
+
+.vaani-hero-art.live .vaani-hero-art__ring {
+  animation: vaani-art-pulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes vaani-art-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes vaani-art-pulse {
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vaani-hero-art__ring,
+  .vaani-hero-art.live .vaani-hero-art__ring {
+    animation: none;
+  }
+}
+
+/* ---------- 4-Column Monumental Stats Strip ---------- */
+
+.vaani-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1.5px solid var(--vaani-ink);
+  background-color: var(--vaani-paper);
+}
+
+@media (min-width: 720px) {
+  .vaani-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.vaani-stats__cell {
+  padding: 1.5rem 1rem 1.5rem 0;
+  border-bottom: 1px solid var(--vaani-rule);
+  min-width: 0;
+}
+
+@media (min-width: 720px) {
+  .vaani-stats__cell {
+    border-bottom: 0;
+  }
+}
+
+.vaani-stats__figure {
+  display: block;
+  font-family: var(--vaani-font-display);
+  font-size: clamp(1.875rem, 3vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: var(--vaani-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.vaani-stats__label {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--vaani-ink-muted);
+}
+
+/* ---------- Hero Right Stage: Signature Offset Panel + Word Readout ---------- */
+
+.vaani-stage-card {
+  border: 1.5px solid var(--vaani-ink);
+  border-radius: var(--vaani-radius-sm);
+  background-color: var(--vaani-surface);
+  overflow: hidden;
+}
+
+.vaani-offset-panel {
+  box-shadow: 8px 8px 0 var(--vaani-ink);
+}
+
+@media (max-width: 480px) {
+  .vaani-offset-panel {
+    box-shadow: 4px 4px 0 var(--vaani-ink);
+  }
+}
+
+.vaani-stage-artwork {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.875rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1.5px solid var(--vaani-ink);
+  background-color: var(--vaani-paper);
+}
+
+.vaani-stage-artwork__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.vaani-stage-artwork__title {
+  margin: 0;
+  font-family: var(--vaani-font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.vaani-stage-artwork__caption {
+  margin: 0;
+  font-family: var(--vaani-font-mono);
+  font-size: 0.6875rem;
+  color: var(--vaani-ink-muted);
+}
+
+.vaani-stage-console {
+  padding: 1.125rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.vaani-word-readout {
+  min-height: 3.1em;
+  padding: 0.6875rem 0.75rem;
+  border: 1px solid var(--vaani-rule-strong);
+  border-radius: var(--vaani-radius-xs);
+  background-color: var(--vaani-paper);
+  font-family: var(--vaani-font-display);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--vaani-ink);
+}
+
+.vaani-word-readout__token {
+  padding: 0 1px;
+  border-radius: 2px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.vaani-word-readout__token.on {
+  background-color: var(--vaani-yellow);
+  color: #191919;
+}
+
+.vaani-segmented-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1.5px solid var(--vaani-ink);
+  border-radius: var(--vaani-radius-xs);
+  overflow: hidden;
+  background-color: var(--vaani-paper);
+}
+
+.vaani-segmented-toggle__btn {
+  border: 0;
+  background: transparent;
+  padding: 0.5rem 0.625rem;
+  font-family: var(--vaani-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--vaani-ink-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  transition:
+    background-color var(--vaani-duration-ui) ease,
+    color var(--vaani-duration-ui) ease;
+}
+
+.vaani-segmented-toggle__btn + .vaani-segmented-toggle__btn {
+  border-left: 1.5px solid var(--vaani-ink);
+}
+
+.vaani-segmented-toggle__btn[aria-pressed="true"] {
+  background-color: var(--vaani-ink);
+  color: var(--vaani-on-ink);
+}
+
+.vaani-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.vaani-preset-chip {
+  border: 1px solid var(--vaani-rule-strong);
+  border-radius: var(--vaani-radius-xs);
+  background-color: var(--vaani-paper);
+  color: var(--vaani-ink);
+  padding: 0.3125rem 0.5625rem;
+  font-family: var(--vaani-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--vaani-duration-ui) ease,
+    border-color var(--vaani-duration-ui) ease,
+    transform var(--vaani-duration-press) var(--vaani-ease-out);
+}
+
+.vaani-preset-chip:active {
+  transform: scale(0.97);
+}
+
+.vaani-preset-chip[aria-pressed="true"] {
+  background-color: var(--vaani-yellow);
+  border-color: #191919;
+  color: #191919;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vaani-preset-chip:not([aria-pressed="true"]):hover {
+    border-color: var(--vaani-ink);
+    background-color: var(--vaani-surface-muted);
+  }
+}
+
+.vaani-console-controls-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: end;
+}
+
+@media (max-width: 540px) {
+  .vaani-console-controls-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Landing Architectural Sections & Shared Bauhaus Grid ---------- */
+
+.vaani-band {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  border-bottom: 1.5px solid var(--vaani-ink);
+  scroll-margin-top: 4.5rem;
+}
+
+.vaani-band--surface {
+  background-color: var(--vaani-surface);
+}
+
+.vaani-band--paper {
+  background-color: var(--vaani-paper);
+}
+
+.vaani-bauhaus-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1.5px solid var(--vaani-ink);
+  border-left: 1.5px solid var(--vaani-ink);
+}
+
+@media (min-width: 720px) {
+  .vaani-bauhaus-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .vaani-bauhaus-grid--2col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.vaani-bauhaus-card {
+  padding: 1.5rem;
+  border-right: 1.5px solid var(--vaani-ink);
+  border-bottom: 1.5px solid var(--vaani-ink);
+  background-color: var(--vaani-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+.vaani-bauhaus-card--shaped::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  background-color: var(--vaani-red);
+  flex-shrink: 0;
+  margin-bottom: 0.25rem;
+}
+
+.vaani-bauhaus-card--shaped:nth-child(3n + 2)::before {
+  background-color: var(--vaani-blue);
+  border-radius: 50%;
+}
+
+.vaani-bauhaus-card--shaped:nth-child(3n)::before {
+  background-color: var(--vaani-yellow);
+  border-radius: 28px 28px 0 0;
+}
+
+.vaani-bauhaus-card--tier {
+  justify-content: space-between;
+}
+
+.vaani-bauhaus-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.vaani-bauhaus-card__index {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--vaani-ink-muted);
+}
+
+.vaani-bauhaus-card h3 {
+  margin: 0;
+  font-family: var(--vaani-font-display);
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.vaani-bauhaus-card__body {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--vaani-ink-muted);
+}
+
+.vaani-bauhaus-card__meta {
+  margin: auto 0 0;
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--vaani-rule);
+  font-family: var(--vaani-font-mono);
+  font-size: 0.71875rem;
+  color: var(--vaani-ink);
+}
+
+/* ---------- Motion Contract Code Tabs ---------- */
+
+.vaani-contract-tabs-wrap {
+  margin-top: 2rem;
+}
+
+.vaani-motion-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-bottom: 0.75rem;
+}
+
+.vaani-motion-tab {
+  position: relative;
+  border: 1.5px solid var(--vaani-ink);
+  border-radius: var(--vaani-radius-xs);
+  background-color: var(--vaani-paper);
+  color: var(--vaani-ink);
+  padding: 0.5rem 0.875rem;
+  font-family: var(--vaani-font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  transition: color var(--vaani-duration-ui) ease;
+}
+
+.vaani-motion-tab[aria-selected="true"] {
+  color: var(--vaani-on-ink);
+}
+
+.vaani-motion-tab__bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--vaani-ink);
+  z-index: 0;
+}
+
+.vaani-motion-tab__label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vaani-motion-tab__badge {
+  font-size: 0.625rem;
+  opacity: 0.78;
+}
+
+.vaani-code-block {
+  margin: 0;
+  padding: 1.25rem;
+  max-width: 100%;
+  border: 1.5px solid var(--vaani-ink);
+  border-radius: var(--vaani-radius-xs);
+  background-color: #141310;
+  color: #F4EBD9;
+  font-family: var(--vaani-font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+/* ---------- Multilingual Matrix & Blend Bars ---------- */
+
+.vaani-filter-bar {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4375rem;
+}
+
+.vaani-filter-pill {
+  position: relative;
+  border: 1.5px solid var(--vaani-ink);
+  border-radius: var(--vaani-radius-xs);
+  background-color: var(--vaani-surface);
+  color: var(--vaani-ink);
+  padding: 0.4375rem 0.75rem;
+  font-family: var(--vaani-font-mono);
+  font-size: 0.71875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    color var(--vaani-duration-ui) ease,
+    transform var(--vaani-duration-press) var(--vaani-ease-out);
+}
+
+.vaani-filter-pill:active {
+  transform: scale(0.97);
+}
+
+.vaani-filter-pill[aria-pressed="true"] {
+  color: var(--vaani-on-ink);
+}
+
+.vaani-filter-pill__bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--vaani-ink);
+  z-index: 0;
+}
+
+.vaani-filter-pill__label {
+  position: relative;
+  z-index: 1;
+}
+
+.vaani-voice-matrix {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1.5px solid var(--vaani-ink);
+  border-left: 1.5px solid var(--vaani-ink);
+}
+
+@media (min-width: 680px) {
+  .vaani-voice-matrix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .vaani-voice-matrix {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.vaani-voice-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.875rem;
+  padding: 1.125rem;
+  border-right: 1.5px solid var(--vaani-ink);
+  border-bottom: 1.5px solid var(--vaani-ink);
+  background-color: var(--vaani-surface);
+  min-width: 0;
+}
+
+.vaani-voice-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.vaani-voice-card__name {
+  margin: 0;
+  font-family: var(--vaani-font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.vaani-voice-card__slug {
+  margin: 0.25rem 0 0;
+  font-family: var(--vaani-font-mono);
+  font-size: 0.6875rem;
+  color: var(--vaani-ink-muted);
+}
+
+.vaani-voice-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.vaani-blend-visual {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+}
+
+.vaani-blend-bar {
+  display: flex;
+  height: 8px;
+  border: 1px solid var(--vaani-ink);
+  overflow: hidden;
+}
+
+.vaani-blend-bar__a {
+  background-color: var(--vaani-blue);
+  display: block;
+  height: 100%;
+}
+
+.vaani-blend-bar__b {
+  background-color: var(--vaani-yellow);
+  display: block;
+  height: 100%;
+}
+
+.vaani-blend-readout {
+  font-size: 0.6875rem;
+  color: var(--vaani-ink-muted);
+}
+
+.vaani-voice-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--vaani-rule);
+}
+
+/* ---------- Monumental Cobalt Footer ---------- */
+
+.vaani-footer--cobalt {
+  background-color: var(--vaani-blue);
+  color: #FFFFFF;
+  padding-top: clamp(3.5rem, 7vw, 5.5rem);
+  padding-bottom: 2.5rem;
+}
+
+.vaani-footer-monumental {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+@media (min-width: 960px) {
+  .vaani-footer-monumental {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: end;
+  }
+}
+
+.vaani-footer-display {
+  margin: 0;
+  font-family: var(--vaani-font-display);
+  font-size: clamp(2.5rem, 6.8vw, 5.5rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: #FFFFFF;
+}
+
+.vaani-footer-sub {
+  margin: 1rem 0 0;
+  font-family: var(--vaani-font-mono);
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 52ch;
+}
+
+.vaani-footer-links-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 1.5rem;
+}
+
+.vaani-footer__heading {
+  margin: 0 0 0.75rem;
+  font-family: var(--vaani-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vaani-yellow);
+}
+
+.vaani-footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.vaani-footer__link {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  transition: color var(--vaani-duration-ui) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vaani-footer__link:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+  }
+}
+
+.vaani-footer-colophon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  font-family: var(--vaani-font-mono);
+  font-size: 0.6875rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ---------- Login Page ---------- */
+
+.vaani-auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--vaani-paper);
+}
+
+.vaani-auth-main {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  padding-block: 2.5rem;
+}
+
+.vaani-auth-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+@media (min-width: 900px) {
+  .vaani-auth-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+/* ---------- Authenticated App Shell ---------- */
+
+.vaani-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background-color: var(--vaani-paper);
+}
+
+@media (min-width: 960px) {
+  .vaani-shell {
+    grid-template-columns: 248px minmax(0, 1fr);
+  }
+}
+
+.vaani-shell__rail {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid var(--vaani-ink);
+  background-color: var(--vaani-surface);
+  padding: 1.25rem 1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+@media (min-width: 960px) {
+  .vaani-shell__rail {
+    display: flex;
+  }
+}
+
+.vaani-shell__rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+  margin-top: 1.5rem;
+}
+
+.vaani-rail-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--vaani-radius-xs);
+  text-decoration: none;
+  font-family: var(--vaani-font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--vaani-ink-muted);
+  transition:
+    background-color var(--vaani-duration-ui) ease,
+    border-color var(--vaani-duration-ui) ease,
+    color var(--vaani-duration-ui) ease;
+}
+
+.vaani-rail-link[aria-current="page"] {
+  background-color: var(--vaani-paper);
+  border-color: var(--vaani-ink);
+  color: var(--vaani-ink);
+  box-shadow: inset 3px 0 0 var(--vaani-red);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vaani-rail-link:not([aria-current="page"]):hover {
+    background-color: var(--vaani-surface-muted);
+    color: var(--vaani-ink);
+  }
+}
+
+.vaani-shell__workspace {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.vaani-shell__topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem clamp(1rem, 2.5vw, 2rem);
+  border-bottom: 1px solid var(--vaani-ink);
+  background-color: var(--vaani-surface);
+}
+
+.vaani-shell__topbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.vaani-shell__content {
+  flex: 1 1 auto;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  max-width: 1280px;
+  width: 100%;
+}
+
+.vaani-quota-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3125rem 0.625rem;
+  border: 1px solid var(--vaani-ink);
+  border-radius: var(--vaani-radius-xs);
+  background-color: var(--vaani-paper);
+  font-family: var(--vaani-font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.vaani-health-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3125rem 0.5625rem;
+  border: 1px solid var(--vaani-rule-strong);
+  border-radius: var(--vaani-radius-xs);
+  background-color: var(--vaani-surface);
+  font-family: var(--vaani-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.vaani-health-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--vaani-ink);
+}
+
+.vaani-health-dot--ok {
+  background-color: var(--vaani-green);
+}
+
+.vaani-health-dot--degraded {
+  background-color: var(--vaani-yellow);
+}
+
+.vaani-health-dot--down {
+  background-color: var(--vaani-red);
+}
+
+/* ---------- Mobile & Intrinsic Width Safety ---------- */
+
+.vaani-shell > *,
+.vaani-shell__content > *,
+.vaani-hero-grid > *,
+.vaani-bauhaus-grid > *,
+.vaani-voice-matrix > *,
+.vaani-auth-grid > *,
+.vaani-footer-monumental > *,
+.vaani-console-controls-row > * {
+  min-width: 0;
+}
+
+.vaani-panel,
+.vaani-panel__body--md,
+.vaani-panel__body--lg,
+.vaani-tabs,
+.vaani-tabs__panel,
+.vaani-field,
+.vaani-field__control-wrap,
+.vaani-select,
+.vaani-input,
+.vaani-textarea,
+.vaani-waveform {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.vaani-spec-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.vaani-bauhaus-card .vaani-spec-table__val {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 440px) {
+  .vaani-hero-headline {
+    font-size: clamp(2.25rem, 11vw, 3.25rem);
+  }
+  .vaani-stage-console {
+    padding: 0.875rem 1rem 1rem;
+  }
+  .vaani-segmented-toggle__btn {
+    padding: 0.5rem 0.375rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.02em;
+  }
+}
