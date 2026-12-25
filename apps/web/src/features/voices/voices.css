@@ -1,0 +1,179 @@
+.vaani-voices-root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.vaani-voices-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: end;
+}
+
+@media (max-width: 900px) {
+  .vaani-voices-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.vaani-voices-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.vaani-voices-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.vaani-voices-pill {
+  border: 1px solid var(--vaani-ink);
+  border-radius: var(--vaani-radius-xs);
+  background-color: var(--vaani-surface);
+  color: var(--vaani-ink);
+  padding: 0.375rem 0.625rem;
+  font-family: var(--vaani-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 140ms var(--vaani-ease-out);
+}
+
+.vaani-voices-pill:active {
+  transform: scale(0.97);
+}
+
+.vaani-voices-pill[aria-pressed="true"] {
+  background-color: var(--vaani-ink);
+  color: var(--vaani-on-ink);
+}
+
+.vaani-voices-pill--manhwa[aria-pressed="true"] {
+  background-color: var(--vaani-yellow);
+  color: var(--vaani-on-yellow);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vaani-voices-pill:not([aria-pressed="true"]):hover {
+    background-color: var(--vaani-surface-muted);
+  }
+}
+
+.vaani-voices-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+}
+
+@media (min-width: 700px) {
+  .vaani-voices-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .vaani-voices-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.vaani-voice-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.875rem;
+  padding: 1rem;
+  border: 1px solid var(--vaani-ink);
+  border-radius: var(--vaani-radius-sm);
+  background-color: var(--vaani-surface);
+}
+
+.vaani-voice-tile__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.625rem;
+}
+
+.vaani-voice-tile__name {
+  margin: 0;
+  font-family: var(--vaani-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.vaani-voice-tile__display {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--vaani-ink-muted);
+}
+
+.vaani-voice-tile__slug {
+  margin: 0.25rem 0 0;
+  font-family: var(--vaani-font-mono);
+  font-size: 0.6875rem;
+  color: var(--vaani-ink-muted);
+}
+
+.vaani-voice-tile__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.vaani-voice-blend-box {
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--vaani-rule-strong);
+  border-radius: var(--vaani-radius-xs);
+  background-color: var(--vaani-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.vaani-voice-blend-bar {
+  display: flex;
+  height: 8px;
+  width: 100%;
+  border: 1px solid var(--vaani-ink);
+  overflow: hidden;
+}
+
+.vaani-voice-tile__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--vaani-rule);
+}
+
+.vaani-voice-tile__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vaani-voices-pill {
+    transition-duration: 150ms;
+    transition-property: background-color, color;
+  }
+  .vaani-voices-pill:active {
+    transform: none;
+  }
+}
