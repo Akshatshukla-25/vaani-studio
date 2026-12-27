@@ -1,0 +1,157 @@
+.vaani-account-root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.vaani-account-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 980px) {
+  .vaani-account-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.vaani-account-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 1120px) {
+  .vaani-account-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.vaani-quota-meter-bar {
+  display: flex;
+  height: 14px;
+  width: 100%;
+  border: 1px solid var(--vaani-ink);
+  border-radius: var(--vaani-radius-none);
+  background-color: var(--vaani-paper);
+  overflow: hidden;
+}
+
+.vaani-quota-meter-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-family: var(--vaani-font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.vaani-quota-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.vaani-quota-swatch {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--vaani-ink);
+  display: inline-block;
+}
+
+.vaani-ledger-table-wrap {
+  border: 1px solid var(--vaani-ink);
+  border-radius: var(--vaani-radius-sm);
+  background-color: var(--vaani-surface);
+  overflow-x: auto;
+}
+
+.vaani-ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.vaani-ledger-table th,
+.vaani-ledger-table td {
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--vaani-rule);
+  font-size: 0.8125rem;
+}
+
+.vaani-ledger-table th {
+  font-family: var(--vaani-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vaani-ink-muted);
+  background-color: var(--vaani-paper);
+  border-bottom: 1px solid var(--vaani-ink);
+}
+
+.vaani-ledger-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.vaani-oauth-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--vaani-ink);
+  border-radius: var(--vaani-radius-xs);
+  background-color: var(--vaani-paper);
+}
+
+.vaani-account-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.vaani-account-pill {
+  border: 1px solid var(--vaani-ink);
+  border-radius: var(--vaani-radius-xs);
+  background-color: var(--vaani-surface);
+  color: var(--vaani-ink);
+  padding: 0.3125rem 0.625rem;
+  font-family: var(--vaani-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 140ms var(--vaani-ease-out);
+}
+
+.vaani-account-pill:active {
+  transform: scale(0.97);
+}
+
+.vaani-account-pill[aria-pressed="true"] {
+  background-color: var(--vaani-ink);
+  color: var(--vaani-on-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vaani-account-pill:not([aria-pressed="true"]):hover {
+    background-color: var(--vaani-surface-muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vaani-account-pill {
+    transition-duration: 150ms;
+    transition-property: background-color, color;
+  }
+  .vaani-account-pill:active {
+    transform: none;
+  }
+}

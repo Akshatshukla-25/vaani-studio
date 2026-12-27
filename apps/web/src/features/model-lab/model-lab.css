@@ -1,0 +1,213 @@
+.vaani-modellab-root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.vaani-modellab-table-wrap {
+  border: 1px solid var(--vaani-ink);
+  border-radius: var(--vaani-radius-sm);
+  background-color: var(--vaani-surface);
+  overflow-x: auto;
+}
+
+.vaani-modellab-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+.vaani-modellab-table th,
+.vaani-modellab-table td {
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--vaani-rule);
+  font-size: 0.8125rem;
+  vertical-align: middle;
+}
+
+.vaani-modellab-table th {
+  font-family: var(--vaani-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vaani-ink-muted);
+  background-color: var(--vaani-paper);
+  border-bottom: 1px solid var(--vaani-ink);
+}
+
+.vaani-modellab-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.vaani-modellab-launch-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: end;
+}
+
+@media (min-width: 760px) {
+  .vaani-modellab-launch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .vaani-modellab-launch-grid {
+    grid-template-columns: 1.3fr 1fr 0.7fr 0.6fr;
+  }
+}
+
+.vaani-modellab-preset-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--vaani-ink);
+  border-radius: var(--vaani-radius-xs);
+  overflow: hidden;
+  background-color: var(--vaani-paper);
+}
+
+.vaani-modellab-preset-btn {
+  border: 0;
+  background: transparent;
+  padding: 0.5625rem 0.75rem;
+  font-family: var(--vaani-font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--vaani-ink-muted);
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.vaani-modellab-preset-btn + .vaani-modellab-preset-btn {
+  border-left: 1px solid var(--vaani-ink);
+}
+
+.vaani-modellab-preset-btn[aria-pressed="true"] {
+  background-color: var(--vaani-blue);
+  color: var(--vaani-on-blue);
+}
+
+.vaani-modellab-inspector-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .vaani-modellab-inspector-grid {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+}
+
+.vaani-run-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.vaani-run-selector {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--vaani-ink);
+  border-radius: var(--vaani-radius-xs);
+  background-color: var(--vaani-surface);
+  color: var(--vaani-ink);
+  padding: 0.75rem 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4375rem;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 140ms var(--vaani-ease-out);
+}
+
+.vaani-run-selector:active {
+  transform: scale(0.99);
+}
+
+.vaani-run-selector[aria-pressed="true"] {
+  background-color: var(--vaani-paper);
+  outline: 2px solid var(--vaani-blue);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vaani-run-selector:not([aria-pressed="true"]):hover {
+    background-color: var(--vaani-surface-muted);
+  }
+}
+
+.vaani-modellab-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .vaani-modellab-metrics-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.vaani-ab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+}
+
+@media (min-width: 820px) {
+  .vaani-ab-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.vaani-ab-card {
+  border: 1px solid var(--vaani-ink);
+  border-radius: var(--vaani-radius-xs);
+  background-color: var(--vaani-paper);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.vaani-model-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+}
+
+@media (min-width: 840px) {
+  .vaani-model-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.vaani-model-card {
+  border: 1px solid var(--vaani-ink);
+  border-radius: var(--vaani-radius-sm);
+  background-color: var(--vaani-surface);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vaani-run-selector {
+    transition-duration: 150ms;
+    transition-property: background-color, border-color;
+  }
+  .vaani-run-selector:active {
+    transform: none;
+  }
+}
